@@ -1,0 +1,46 @@
+{
+  "project": "location-picker",
+  "description": "宜搭智能定位组件",
+  "files": {
+    "source": "project/pages/src/location-picker.oyd.jsx",
+    "build": "pages/build/location-picker.yida.jsx",
+    "dist": "pages/dist/location-picker.yida.js"
+  },
+  "fields": {
+    "province": "省/直辖市",
+    "city": "市",
+    "district": "区/县",
+    "street": "街道/镇",
+    "address": "详细地址",
+    "longitude": "经度",
+    "latitude": "纬度",
+    "adcode": "行政区域编码",
+    "addressPath": "完整地址路径"
+  },
+  "providers": {
+    "gaode": {
+      "name": "高德地图",
+      "webApiKey": "通过 URL 参数 amapKey 传入或修改代码中的 AMAP_WEB_KEY",
+      "jsSdkKey": "通过 URL 参数 amapJsKey 传入或修改代码中的 AMAP_JS_KEY"
+    },
+    "browser": {
+      "name": "浏览器原生定位",
+      "description": "无需配置，自动降级使用"
+    }
+  },
+  "fallback": [
+    "高德 GPS + 逆地理编码 → 高德 IP 定位 → 浏览器 Geolocation → 手动输入"
+  ],
+  "urlParams": {
+    "amapKey": "高德 Web API Key",
+    "amapJsKey": "高德 JS SDK Key（用于交互式地图选点）"
+  },
+  "checkResult": {
+    "errors": [],
+    "warnings": [],
+    "buildFixed": ["array-callback-arrow x7"]
+  },
+  "compileResult": "编译通过，输出 pages/dist/location-picker.yida.js",
+  "createdAt": "2026-05-22T16:55:00",
+  "status": "ready_to_publish"
+}
